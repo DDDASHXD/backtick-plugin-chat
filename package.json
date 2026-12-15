@@ -1,0 +1,11 @@
+{
+  "name": "backtick-plugin-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "backtick-plugin"
+  },
+  "devDependencies": {
+    "@dddashxd/backtick-plugin-sdk": "0.1.0"
+  }
+}
