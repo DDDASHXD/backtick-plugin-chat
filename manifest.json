@@ -1,22 +1,57 @@
 {
-  "apiVersion": 1,
+  "apiVersion": 2,
   "id": "backtick.chat",
   "name": "Chat",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "DDDASHXD",
   "description": "Exchange messages in workspace channels. Set a display nickname under My settings. Messages refresh every two seconds.",
   "license": "UNLICENSED",
   "repository": "https://github.com/DDDASHXD/backtick-plugin-chat",
   "view": "Open chat",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "collections": [
     {
       "name": "channels",
-      "indexes": ["name"]
+      "indexes": [
+        "name"
+      ]
     },
     {
       "name": "messages",
-      "indexes": ["channel"]
+      "indexes": [
+        "channel"
+      ]
+    }
+  ],
+  "presentation": {
+    "scope": "workspace",
+    "icon": "chat"
+  },
+  "settings": [
+    {
+      "scope": "personal",
+      "custom": true,
+      "fields": [
+        {
+          "name": "nickname",
+          "type": "text",
+          "label": "Display nickname",
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "scope": "workspace",
+      "fields": [
+        {
+          "name": "welcome",
+          "type": "text",
+          "label": "Channel welcome message",
+          "maxLength": 200
+        }
+      ]
     }
   ]
 }

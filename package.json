@@ -3,9 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "backtick-plugin"
+    "build": "backtick-plugin",
+    "typecheck": "tsc --target es2022 --module esnext --moduleResolution bundler --strict --skipLibCheck --jsx react-jsx --noEmit src/*.tsx"
   },
   "devDependencies": {
-    "@dddashxd/backtick-plugin-sdk": "0.1.0"
+    "@backticknotes/plugin-sdk": "0.2.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }
