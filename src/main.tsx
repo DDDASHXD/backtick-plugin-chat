@@ -1,3 +1,4 @@
+import { mount } from "@backticknotes/plugin-sdk"
 import { createRoot } from "react-dom/client"
 import { useCallback, useEffect, useState } from "react"
 import { app, type Row } from "@backticknotes/plugin-sdk"
@@ -33,11 +34,13 @@ const Chat = () => {
       channels.find(),
       messages.find({ channel: active }),
     ])
-    setNick(String(personal.nickname ?? "").trim().slice(0, 40) || "Member")
+    setNick(
+      String(personal.nickname ?? "")
+        .trim()
+        .slice(0, 40) || "Member",
+    )
     setWelcome(String(workspace.welcome ?? ""))
-    setRooms([
-      ...new Set(["general", ...listed.map((row) => row.data.name)]),
-    ])
+    setRooms([...new Set(["general", ...listed.map((row) => row.data.name)])])
     setRows(found)
     setError("")
   }, [])
@@ -132,4 +135,8 @@ const Chat = () => {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<Chat />)
+mount((element) => {
+  const root = createRoot(element)
+  root.render(<Chat />)
+  return root
+})
